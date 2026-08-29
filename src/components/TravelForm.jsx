@@ -61,7 +61,7 @@ function validate({
   }
 
   if (!age) {
-    errors.age = 'Please enter your age.'
+    errors.age = 'Please enter a valid age.'
   } else if (!Number.isInteger(Number(age)) || Number(age) < 0 || Number(age) > 120) {
     errors.age = 'Enter a valid age.'
   }

@@ -92,7 +92,7 @@
 
 #travel-form .time-fields {
   display: flex;
-  gap: 20px;
+  gap: 32px;
 
   > div {
     flex: 1;
