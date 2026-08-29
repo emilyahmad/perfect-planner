@@ -75,13 +75,19 @@
   color: var(--text-h);
 }
 
+#itinerary-page .wave-divider {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  margin: 28px 0 8px;
+}
+
 #itinerary-page .trip-details {
   width: 100%;
   max-width: 480px;
   text-align: left;
-  margin-top: 36px;
-  border-top: 1px solid var(--border);
-  padding-top: 24px;
+  padding-top: 8px;
 }
 
 #itinerary-page .trip-details h2 {

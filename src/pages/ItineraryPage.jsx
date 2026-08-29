@@ -1,6 +1,7 @@
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { getTripById } from '../lib/tripStorage'
 import returnTripButtonImg from '../assets/images/returnTripButton.png'
+import waveUnderlineImg from '../assets/images/waveUnderline.png'
 import './ItineraryPage.css'
 
 function formatDate(dateStr) {
@@ -72,6 +73,8 @@ function ItineraryPage() {
           </div>
         ))}
       </div>
+
+      <img className="wave-divider" src={waveUnderlineImg} alt="" aria-hidden="true" />
 
       <div className="trip-details">
         <h2>Your trip details</h2>

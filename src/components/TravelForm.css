@@ -18,66 +18,109 @@
  * Decorative side icons. Positioned to bleed slightly off the left/right
  * edge so they still show up at narrow (iPhone) widths, where the form
  * fills almost the entire viewport and there's no real gutter beside it.
- * pointer-events: none keeps them from ever intercepting taps on inputs.
+ *
+ * Each icon sets its own base tilt via the --rot custom property; the
+ * hover rule adds a bit more rotation and scale on top of that base tilt
+ * instead of resetting every icon to the same fixed angle. pointer-events
+ * is safe to leave on (rather than "none") because these sit at a negative
+ * z-index behind the form's static content — wherever an icon overlaps an
+ * opaque input/label, that element still paints on top and wins hit-testing,
+ * so hover/click only ever reaches the icon in the bits that peek out.
  */
 #travel-form .side-decor {
   position: absolute;
-  pointer-events: none;
-  /* Negative z-index: static-flow content (inputs, labels, text) paints on
-     top of positioned z-index:0 descendants by default, so a positive or
-     zero z-index here would sit above the form fields instead of behind
-     them. */
   z-index: -1;
   height: auto;
+  transform: rotate(var(--rot, 0deg));
+  transition: transform 0.25s ease;
+}
+
+#travel-form .side-decor:hover {
+  transform: rotate(calc(var(--rot, 0deg) + 8deg)) scale(1.15);
 }
 
 #travel-form .decor-turtle {
-  top: 8%;
+  top: 6%;
   left: -12px;
   width: 90px;
-  transform: rotate(-10deg);
+  --rot: -10deg;
 }
 
 #travel-form .decor-sun {
   top: 4%;
   right: -14px;
   width: 95px;
-  transform: rotate(8deg);
+  --rot: 8deg;
 }
 
 #travel-form .decor-crab {
-  top: 30%;
+  top: 22%;
   left: -10px;
   width: 80px;
-  transform: rotate(10deg);
+  --rot: 10deg;
 }
 
 #travel-form .decor-flower {
-  top: 34%;
+  top: 20%;
   right: -10px;
   width: 100px;
-  transform: rotate(-12deg);
+  --rot: -12deg;
 }
 
 #travel-form .decor-leaf {
-  top: 56%;
+  top: 40%;
   left: -8px;
   width: 80px;
-  transform: rotate(-18deg);
+  --rot: -18deg;
 }
 
 #travel-form .decor-stamp {
-  top: 60%;
+  top: 38%;
   right: -8px;
   width: 80px;
-  transform: rotate(14deg);
+  --rot: 14deg;
 }
 
 #travel-form .decor-mango {
-  top: 82%;
+  top: 72%;
   left: -12px;
   width: 100px;
-  transform: rotate(15deg);
+  --rot: 15deg;
+}
+
+#travel-form .decor-blueberries {
+  top: 56%;
+  left: -10px;
+  width: 70px;
+  --rot: 12deg;
+}
+
+#travel-form .decor-conch {
+  top: 88%;
+  left: -12px;
+  width: 90px;
+  --rot: -14deg;
+}
+
+#travel-form .decor-jellyfish {
+  top: 54%;
+  right: -10px;
+  width: 85px;
+  --rot: -8deg;
+}
+
+#travel-form .decor-green-coral {
+  top: 70%;
+  right: -8px;
+  width: 75px;
+  --rot: 9deg;
+}
+
+#travel-form .decor-pink-coral {
+  top: 86%;
+  right: -10px;
+  width: 90px;
+  --rot: 11deg;
 }
 
 #travel-form .subtitle {
