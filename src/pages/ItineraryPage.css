@@ -1,0 +1,88 @@
+#itinerary-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex-grow: 1;
+  padding: 32px 20px 48px;
+  box-sizing: border-box;
+}
+
+#itinerary-page .subtitle {
+  margin-bottom: 24px;
+  color: var(--text);
+}
+
+#itinerary-page .days {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 480px;
+  text-align: left;
+}
+
+#itinerary-page .day-card {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 20px;
+}
+
+#itinerary-page .day-card h2 {
+  text-align: left;
+  margin-bottom: 10px;
+}
+
+#itinerary-page .day-card ul {
+  padding-left: 20px;
+  margin: 0;
+}
+
+#itinerary-page .day-card li {
+  margin-bottom: 6px;
+  color: var(--text-h);
+}
+
+#itinerary-page .trip-details {
+  width: 100%;
+  max-width: 480px;
+  text-align: left;
+  margin-top: 36px;
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+}
+
+#itinerary-page .trip-details h2 {
+  text-align: left;
+  margin-bottom: 16px;
+}
+
+#itinerary-page dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 16px;
+  margin: 0;
+}
+
+#itinerary-page dt {
+  font-weight: 500;
+  color: var(--text);
+}
+
+#itinerary-page dd {
+  margin: 0;
+  color: var(--text-h);
+}
+
+#itinerary-page .back-link {
+  display: inline-block;
+  margin-top: 32px;
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

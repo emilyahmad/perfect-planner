@@ -1,7 +1,9 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import './TravelForm.css'
 
 const today = new Date().toISOString().slice(0, 10)
+const MAX_NOTES_LENGTH = 500
 
 function tripLength(startDate, endDate) {
   if (!startDate || !endDate) return ''
@@ -9,6 +11,75 @@ function tripLength(startDate, endDate) {
   const end = new Date(endDate).getTime()
   if (Number.isNaN(start) || Number.isNaN(end) || end < start) return ''
   return Math.round((end - start) / (1000 * 60 * 60 * 24)) + 1
+}
+
+function validate({
+  name,
+  origin,
+  destination,
+  startDate,
+  endDate,
+  duration,
+  arrivalTime,
+  departureTime,
+  travelers,
+  age,
+  notes,
+}) {
+  const errors = {}
+
+  if (!name.trim()) errors.name = 'Please tell us what to call you.'
+  if (!origin.trim()) errors.origin = "Please tell us where you're coming from."
+  if (!destination.trim()) errors.destination = "Please tell us where you're traveling to."
+
+  if (!startDate) {
+    errors.startDate = 'Please choose an arrival date.'
+  } else if (startDate < today) {
+    errors.startDate = "Arrival date can't be in the past."
+  }
+
+  if (!endDate) {
+    errors.endDate = 'Please choose a departure date.'
+  } else if (startDate && endDate < startDate) {
+    errors.endDate = 'Departure date must be on or after your arrival date.'
+  }
+
+  if (!arrivalTime) {
+    errors.arrivalTime = 'Please choose an arrival time.'
+  }
+
+  if (!departureTime) {
+    errors.departureTime = 'Please choose a departure time.'
+  } else if (arrivalTime && duration === 1 && departureTime <= arrivalTime) {
+    errors.departureTime = 'On a single-day trip, departure must be after arrival.'
+  }
+
+  if (!travelers) {
+    errors.travelers = 'Please enter how many people are coming.'
+  } else if (!Number.isInteger(Number(travelers)) || Number(travelers) < 1) {
+    errors.travelers = 'Enter a whole number of at least 1.'
+  }
+
+  if (!age) {
+    errors.age = 'Please enter your age.'
+  } else if (!Number.isInteger(Number(age)) || Number(age) < 0 || Number(age) > 120) {
+    errors.age = 'Enter a valid age.'
+  }
+
+  if (notes.length > MAX_NOTES_LENGTH) {
+    errors.notes = `Keep this under ${MAX_NOTES_LENGTH} characters (currently ${notes.length}).`
+  }
+
+  return errors
+}
+
+function FieldError({ id, message }) {
+  if (!message) return null
+  return (
+    <span id={id} className="field-error">
+      {message}
+    </span>
+  )
 }
 
 function TravelForm() {
@@ -23,42 +94,57 @@ function TravelForm() {
   const [age, setAge] = useState('')
   const [pace, setPace] = useState('balanced')
   const [notes, setNotes] = useState('')
-  const [itinerary, setItinerary] = useState(null)
+  const [fieldErrors, setFieldErrors] = useState({})
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
+  const navigate = useNavigate()
 
   const duration = tripLength(startDate, endDate)
+
+  function clearFieldError(field) {
+    setFieldErrors((prev) => (prev[field] ? { ...prev, [field]: undefined } : prev))
+  }
+
+  function onChangeField(setter, field) {
+    return (e) => {
+      setter(e.target.value)
+      clearFieldError(field)
+    }
+  }
 
   async function handleSubmit(event) {
     event.preventDefault()
 
-    if (!duration) {
-      setError('Please choose a valid departure date on or after your arrival date.')
+    const tripDetails = {
+      name,
+      origin,
+      destination,
+      startDate,
+      endDate,
+      duration,
+      arrivalTime,
+      departureTime,
+      travelers,
+      age,
+      pace,
+      notes,
+    }
+
+    const errors = validate(tripDetails)
+    setFieldErrors(errors)
+    if (Object.keys(errors).length > 0) {
+      setError(null)
       return
     }
 
     setLoading(true)
     setError(null)
-    setItinerary(null)
 
     try {
       const res = await fetch('/api/itinerary', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name,
-          origin,
-          destination,
-          startDate,
-          endDate,
-          duration,
-          arrivalTime,
-          departureTime,
-          travelers,
-          age,
-          pace,
-          notes,
-        }),
+        body: JSON.stringify(tripDetails),
       })
 
       const data = await res.json()
@@ -67,10 +153,11 @@ function TravelForm() {
         throw new Error(data.error || 'Something went wrong')
       }
 
-      setItinerary(data.items)
+      const result = { tripDetails, days: data.days }
+      sessionStorage.setItem('sunbeam-trip', JSON.stringify(result))
+      navigate('/itinerary', { state: result })
     } catch (err) {
       setError(err.message)
-    } finally {
       setLoading(false)
     }
   }
@@ -78,18 +165,21 @@ function TravelForm() {
   return (
     <section id="travel-form">
       <h1>Let's plan your perfect day</h1>
-      <p className="subtitle">Tell us a bit about your trip to get started.</p>
+      <p className="subtitle">Enter your travel details to get started</p>
 
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} noValidate>
         <label htmlFor="name">What should we call you?</label>
         <input
           id="name"
           type="text"
           placeholder="First name"
           value={name}
-          onChange={(e) => setName(e.target.value)}
-          required
+          onChange={onChangeField(setName, 'name')}
+          aria-invalid={Boolean(fieldErrors.name)}
+          aria-describedby={fieldErrors.name ? 'name-error' : undefined}
+          className={fieldErrors.name ? 'has-error' : undefined}
         />
+        <FieldError id="name-error" message={fieldErrors.name} />
 
         <label htmlFor="origin">Where are you coming from?</label>
         <input
@@ -97,9 +187,12 @@ function TravelForm() {
           type="text"
           placeholder="e.g. NYC"
           value={origin}
-          onChange={(e) => setOrigin(e.target.value)}
-          required
+          onChange={onChangeField(setOrigin, 'origin')}
+          aria-invalid={Boolean(fieldErrors.origin)}
+          aria-describedby={fieldErrors.origin ? 'origin-error' : undefined}
+          className={fieldErrors.origin ? 'has-error' : undefined}
         />
+        <FieldError id="origin-error" message={fieldErrors.origin} />
 
         <label htmlFor="destination">Where are you traveling to?</label>
         <input
@@ -107,9 +200,12 @@ function TravelForm() {
           type="text"
           placeholder="e.g. Boston, MA"
           value={destination}
-          onChange={(e) => setDestination(e.target.value)}
-          required
+          onChange={onChangeField(setDestination, 'destination')}
+          aria-invalid={Boolean(fieldErrors.destination)}
+          aria-describedby={fieldErrors.destination ? 'destination-error' : undefined}
+          className={fieldErrors.destination ? 'has-error' : undefined}
         />
+        <FieldError id="destination-error" message={fieldErrors.destination} />
 
         <label htmlFor="start-date">How long are you staying?</label>
         <div className="date-range-field">
@@ -118,8 +214,10 @@ function TravelForm() {
             type="date"
             min={today}
             value={startDate}
-            onChange={(e) => setStartDate(e.target.value)}
-            required
+            onChange={onChangeField(setStartDate, 'startDate')}
+            aria-invalid={Boolean(fieldErrors.startDate)}
+            aria-describedby={fieldErrors.startDate ? 'start-date-error' : undefined}
+            className={fieldErrors.startDate ? 'has-error' : undefined}
           />
           <span>to</span>
           <input
@@ -127,11 +225,15 @@ function TravelForm() {
             type="date"
             min={startDate || today}
             value={endDate}
-            onChange={(e) => setEndDate(e.target.value)}
-            required
+            onChange={onChangeField(setEndDate, 'endDate')}
+            aria-invalid={Boolean(fieldErrors.endDate)}
+            aria-describedby={fieldErrors.endDate ? 'end-date-error' : undefined}
+            className={fieldErrors.endDate ? 'has-error' : undefined}
           />
         </div>
-        {duration !== '' && (
+        <FieldError id="start-date-error" message={fieldErrors.startDate} />
+        <FieldError id="end-date-error" message={fieldErrors.endDate} />
+        {duration !== '' && !fieldErrors.startDate && !fieldErrors.endDate && (
           <p className="derived-duration">
             {duration} {duration === 1 ? 'day' : 'days'}
           </p>
@@ -144,9 +246,12 @@ function TravelForm() {
               id="arrival-time"
               type="time"
               value={arrivalTime}
-              onChange={(e) => setArrivalTime(e.target.value)}
-              required
+              onChange={onChangeField(setArrivalTime, 'arrivalTime')}
+              aria-invalid={Boolean(fieldErrors.arrivalTime)}
+              aria-describedby={fieldErrors.arrivalTime ? 'arrival-time-error' : undefined}
+              className={fieldErrors.arrivalTime ? 'has-error' : undefined}
             />
+            <FieldError id="arrival-time-error" message={fieldErrors.arrivalTime} />
           </div>
           <div>
             <label htmlFor="departure-time">What time do you leave?</label>
@@ -154,9 +259,12 @@ function TravelForm() {
               id="departure-time"
               type="time"
               value={departureTime}
-              onChange={(e) => setDepartureTime(e.target.value)}
-              required
+              onChange={onChangeField(setDepartureTime, 'departureTime')}
+              aria-invalid={Boolean(fieldErrors.departureTime)}
+              aria-describedby={fieldErrors.departureTime ? 'departure-time-error' : undefined}
+              className={fieldErrors.departureTime ? 'has-error' : undefined}
             />
+            <FieldError id="departure-time-error" message={fieldErrors.departureTime} />
           </div>
         </div>
 
@@ -167,9 +275,12 @@ function TravelForm() {
           min="1"
           placeholder="2"
           value={travelers}
-          onChange={(e) => setTravelers(e.target.value)}
-          required
+          onChange={onChangeField(setTravelers, 'travelers')}
+          aria-invalid={Boolean(fieldErrors.travelers)}
+          aria-describedby={fieldErrors.travelers ? 'travelers-error' : undefined}
+          className={fieldErrors.travelers ? 'has-error' : undefined}
         />
+        <FieldError id="travelers-error" message={fieldErrors.travelers} />
 
         <label htmlFor="age">How old are you?</label>
         <input
@@ -178,9 +289,12 @@ function TravelForm() {
           min="0"
           placeholder="30"
           value={age}
-          onChange={(e) => setAge(e.target.value)}
-          required
+          onChange={onChangeField(setAge, 'age')}
+          aria-invalid={Boolean(fieldErrors.age)}
+          aria-describedby={fieldErrors.age ? 'age-error' : undefined}
+          className={fieldErrors.age ? 'has-error' : undefined}
         />
+        <FieldError id="age-error" message={fieldErrors.age} />
 
         <label htmlFor="pace">Choose a pace</label>
         <select id="pace" value={pace} onChange={(e) => setPace(e.target.value)}>
@@ -195,8 +309,12 @@ function TravelForm() {
           rows="3"
           placeholder="Dietary restrictions, must-see spots, budget, interests..."
           value={notes}
-          onChange={(e) => setNotes(e.target.value)}
+          onChange={onChangeField(setNotes, 'notes')}
+          aria-invalid={Boolean(fieldErrors.notes)}
+          aria-describedby={fieldErrors.notes ? 'notes-error' : undefined}
+          className={fieldErrors.notes ? 'has-error' : undefined}
         />
+        <FieldError id="notes-error" message={fieldErrors.notes} />
 
         <button type="submit" disabled={loading}>
           {loading ? 'Planning your trip…' : 'Plan my trip'}
@@ -204,19 +322,6 @@ function TravelForm() {
       </form>
 
       {error && <p className="error">{error}</p>}
-
-      {itinerary && (
-        <div className="itinerary">
-          <h2>
-            Your {duration}-day trip to {destination}
-          </h2>
-          <ul>
-            {itinerary.map((item, i) => (
-              <li key={i}>{item}</li>
-            ))}
-          </ul>
-        </div>
-      )}
     </section>
   )
 }

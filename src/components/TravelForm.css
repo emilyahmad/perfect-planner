@@ -53,10 +53,23 @@
   font-family: inherit;
 }
 
+#travel-form input.has-error,
+#travel-form select.has-error,
+#travel-form textarea.has-error {
+  border-color: #c2185b;
+}
+
+#travel-form .field-error {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: #c2185b;
+}
+
 #travel-form .date-range-field {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 20px;
   margin-top: 6px;
 
   input {
@@ -79,7 +92,7 @@
 
 #travel-form .time-fields {
   display: flex;
-  gap: 16px;
+  gap: 32px;
 
   > div {
     flex: 1;
@@ -119,25 +132,4 @@
 #travel-form .error {
   margin-top: 20px;
   color: #c2185b;
-}
-
-#travel-form .itinerary {
-  margin-top: 32px;
-  width: 100%;
-  max-width: 480px;
-  text-align: left;
-}
-
-#travel-form .itinerary h2 {
-  text-align: center;
-}
-
-#travel-form .itinerary ul {
-  padding-left: 20px;
-  margin: 0;
-}
-
-#travel-form .itinerary li {
-  margin-bottom: 8px;
-  color: var(--text-h);
 }

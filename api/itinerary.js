@@ -44,7 +44,10 @@ export default async function handler(request, response) {
           {
             role: 'system',
             content:
-              'You are a travel planner. Respond only with a bulleted itinerary, one item per line, each line starting with "- ". No headings, no intro, no extra commentary.',
+              'You are a travel planner. Respond with a day-by-day itinerary. ' +
+              'For each day, output a line reading exactly "Day N" (e.g. "Day 1"), ' +
+              'followed by that day\'s activities as bullet lines each starting with "- ". ' +
+              'No other headings, no intro, no extra commentary.',
           },
           {
             role: 'user',
@@ -74,13 +77,36 @@ export default async function handler(request, response) {
     const data = await openaiResponse.json()
     const text = data.choices?.[0]?.message?.content ?? ''
 
-    const items = text
-      .split('\n')
-      .map((line) => line.trim())
-      .filter((line) => line.startsWith('-'))
-      .map((line) => line.replace(/^-+\s*/, ''))
+    const days = []
+    let current = null
 
-    response.status(200).json({ items: items.length ? items : [text] })
+    for (const rawLine of text.split('\n')) {
+      const line = rawLine.trim()
+      if (!line) continue
+
+      const dayMatch = line.match(/^day\s*(\d+)\b/i)
+      if (dayMatch) {
+        current = { day: `Day ${dayMatch[1]}`, activities: [] }
+        days.push(current)
+        continue
+      }
+
+      if (line.startsWith('-')) {
+        const activity = line.replace(/^-+\s*/, '')
+        if (!current) {
+          current = { day: 'Day 1', activities: [] }
+          days.push(current)
+        }
+        current.activities.push(activity)
+      }
+    }
+
+    // Fallback: model didn't follow the format, just show the raw text as one block.
+    if (days.length === 0 && text.trim()) {
+      days.push({ day: null, activities: [text.trim()] })
+    }
+
+    response.status(200).json({ days })
   } catch (error) {
     response.status(500).json({ error: error.message })
   }
