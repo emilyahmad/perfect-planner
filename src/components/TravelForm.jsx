@@ -45,6 +45,9 @@ const SAMPLE_PREVIEW = {
     pace: 'balanced',
     notes: 'Loves seafood, would rather walk than take taxis.',
   },
+  summary:
+    "A relaxed 3-day spring getaway to Lisbon for Sam and one travel companion, soaking up " +
+    'the old town, coastal views, and plenty of fresh seafood along the way.',
   days: [
     {
       day: 'Day 1',
@@ -223,9 +226,11 @@ function TravelForm() {
         throw new Error(data.error || 'Something went wrong')
       }
 
-      const trip = addTrip(tripDetails, data.days)
+      const trip = addTrip(tripDetails, data.summary, data.days)
       setTrips((prev) => [trip, ...prev])
-      navigate(`/itinerary/${trip.id}`, { state: { tripDetails, days: data.days } })
+      navigate(`/itinerary/${trip.id}`, {
+        state: { tripDetails, summary: data.summary, days: data.days },
+      })
     } catch (err) {
       setError(err.message)
       setLoading(false)

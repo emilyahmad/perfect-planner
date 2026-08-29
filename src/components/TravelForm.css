@@ -1,5 +1,9 @@
 #travel-form {
   position: relative;
+  /* Establishes its own stacking context so the negative z-index on the
+     decorative side images below is contained here, instead of potentially
+     resolving against some other ancestor's stacking context. */
+  z-index: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -19,7 +23,11 @@
 #travel-form .side-decor {
   position: absolute;
   pointer-events: none;
-  z-index: 0;
+  /* Negative z-index: static-flow content (inputs, labels, text) paints on
+     top of positioned z-index:0 descendants by default, so a positive or
+     zero z-index here would sit above the form fields instead of behind
+     them. */
+  z-index: -1;
   height: auto;
 }
 
@@ -84,6 +92,7 @@
   /* max-width: 750px; */
   height: 240px;
   object-fit: cover;
+  z-index: -5;
   /* overflow: fill; */
 }
 

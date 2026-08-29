@@ -24,9 +24,23 @@
   word-break: break-word;
 }
 
+#itinerary-page h1 {
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
 #itinerary-page .subtitle {
   margin-bottom: 24px;
   color: var(--text);
+}
+
+#itinerary-page .trip-summary {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 0 28px;
+  text-align: left;
+  color: var(--text-h);
+  line-height: 1.5;
 }
 
 #itinerary-page .days {

@@ -45,7 +45,7 @@ function ItineraryPage() {
     )
   }
 
-  const { tripDetails, days } = result
+  const { tripDetails, summary, days } = result
 
   return (
     <section id="itinerary-page">
@@ -57,6 +57,8 @@ function ItineraryPage() {
       <p className="subtitle">
         {formatDate(tripDetails.startDate)} – {formatDate(tripDetails.endDate)}
       </p>
+
+      {summary && <p className="trip-summary">{summary}</p>}
 
       <div className="days">
         {days.map((d, i) => (

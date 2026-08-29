@@ -9,13 +9,13 @@ export function loadTrips() {
   }
 }
 
-export function addTrip(tripDetails, days) {
+export function addTrip(tripDetails, summary, days) {
   const id =
     typeof crypto !== 'undefined' && crypto.randomUUID
       ? crypto.randomUUID()
       : `${Date.now()}-${Math.random().toString(36).slice(2)}`
 
-  const trip = { id, tripDetails, days, createdAt: Date.now() }
+  const trip = { id, tripDetails, summary, days, createdAt: Date.now() }
   const trips = [trip, ...loadTrips()]
 
   try {
