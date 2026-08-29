@@ -1,11 +1,18 @@
 # sunbeam
 
 ## Description
-an AI-powered itinerary planner add information
+Perfect Planner is an AI-powered itinerary planner that personalizes trip schedules by day.
+
+Functionality: Users are required to enter their name, current location, ideal destination, duration of vacation, arrival and departure time, target budget, party size, age, preferred pace, and a textbox for additional information. Once submitted, ChatGPT will generate a customized itinerary with a summary of the previous inputs on the bottom. Users can exit the itinerary to generate a new trip while still having the previous itinerary saved and accessible.
+
+Design: Perfect Planner was created for Hack Club's Sunbeam Hackathon NYC, so it features a Sunbeam-related beach design. In addition, since Sunbeam is an all-girls event, Perfect Planner has an overall pink theme.
 
 ## Getting Started
 
 This is a React app built with [Vite](https://vitejs.dev).
+
+image format
+![text](path to image)
 
 ```bash
 npm install
