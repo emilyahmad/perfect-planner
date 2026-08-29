@@ -1,4 +1,4 @@
-# sunbeam
+# Sunbeam
 
 ## Description
 Perfect Planner is an AI-powered itinerary planner that personalizes trip schedules by day.
