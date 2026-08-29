@@ -51,6 +51,7 @@ function ItineraryPage() {
     <section id="itinerary-page">
       <h1>
         {tripDetails.name ? `${tripDetails.name}'s` : 'Your'} {tripDetails.duration}-day trip
+        <br />
         to {tripDetails.destination}
       </h1>
       <p className="subtitle">

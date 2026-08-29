@@ -238,11 +238,12 @@ function TravelForm() {
         <img key={className} src={img} alt="" aria-hidden="true" className={`side-decor ${className}`} />
       ))}
 
-      <h1>Your Perfect Day</h1>
-      <p className="subtitle">Enter your travel details to get started</p>
       <div className="wave-wrap">
         <img src={waveImg} alt="" />
       </div>
+
+      <h1>Your Perfect Day</h1>
+      <p className="subtitle">Enter your travel details to get started</p>
 
       <form onSubmit={handleSubmit} noValidate>
         <label htmlFor="name">What should we call you?</label>

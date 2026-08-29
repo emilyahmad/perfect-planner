@@ -26,62 +26,65 @@
 #travel-form .decor-turtle {
   top: 8%;
   left: -12px;
-  width: 56px;
+  width: 90px;
   transform: rotate(-10deg);
 }
 
 #travel-form .decor-sun {
   top: 4%;
   right: -14px;
-  width: 60px;
+  width: 95px;
   transform: rotate(8deg);
 }
 
 #travel-form .decor-crab {
   top: 30%;
   left: -10px;
-  width: 44px;
+  width: 80px;
   transform: rotate(10deg);
 }
 
 #travel-form .decor-flower {
   top: 34%;
   right: -10px;
-  width: 42px;
+  width: 100px;
   transform: rotate(-12deg);
 }
 
 #travel-form .decor-leaf {
   top: 56%;
   left: -8px;
-  width: 40px;
+  width: 80px;
   transform: rotate(-18deg);
 }
 
 #travel-form .decor-stamp {
   top: 60%;
   right: -8px;
-  width: 38px;
+  width: 80px;
   transform: rotate(14deg);
 }
 
 #travel-form .decor-mango {
   top: 82%;
   left: -12px;
-  width: 48px;
+  width: 100px;
   transform: rotate(15deg);
 }
 
 #travel-form .subtitle {
-  margin-bottom: 0;
+  margin-bottom: 45px;
 }
 
 #travel-form .wave-wrap {
-  width: 100%;
-  max-width: 500px;
-  height: 120px;
-  overflow: hidden;
-  margin: 0 auto 24px;
+  padding: 0;
+  margin-top: -35px;
+  margin-bottom: 15px;
+  width: 104%;
+  /* max-width: 750px; */
+  height: 240px;
+  object-fit: cover;
+  /* overflow: fill; */
 }
 
 #travel-form .wave-wrap img {
