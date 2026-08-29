@@ -28,7 +28,9 @@
   color: var(--text-h);
 }
 
-#travel-form input {
+#travel-form input,
+#travel-form select,
+#travel-form textarea {
   font: inherit;
   font-size: 16px;
   padding: 10px 12px;
@@ -37,7 +39,7 @@
   box-sizing: border-box;
   border: 1px solid var(--border);
   border-radius: 6px;
-  background: var(--bg);
+  background: #f4e9ee;
   color: var(--text-h);
 
   &:focus-visible {
@@ -46,7 +48,12 @@
   }
 }
 
-#travel-form .duration-field {
+#travel-form textarea {
+  resize: vertical;
+  font-family: inherit;
+}
+
+#travel-form .date-range-field {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -54,11 +61,32 @@
 
   input {
     margin-top: 0;
-    max-width: 100px;
+    min-width: 0;
+    flex: 1;
   }
 
   span {
     color: var(--text);
+    flex-shrink: 0;
+  }
+}
+
+#travel-form .derived-duration {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+#travel-form .time-fields {
+  display: flex;
+  gap: 16px;
+
+  > div {
+    flex: 1;
+  }
+
+  input {
+    margin-top: 6px;
   }
 }
 

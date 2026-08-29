@@ -6,7 +6,18 @@ export default async function handler(request, response) {
     return
   }
 
-  const { destination, duration } = request.body || {}
+  const {
+    name,
+    origin,
+    destination,
+    duration,
+    arrivalTime,
+    departureTime,
+    travelers,
+    age,
+    pace,
+    notes,
+  } = request.body || {}
 
   if (!destination || !duration) {
     response.status(400).json({ error: 'destination and duration are required' })
@@ -37,7 +48,18 @@ export default async function handler(request, response) {
           },
           {
             role: 'user',
-            content: `Plan a ${duration}-day trip to ${destination}.`,
+            content: [
+              `Plan a ${duration}-day trip to ${destination}${origin ? ` traveling from ${origin}` : ''}.`,
+              arrivalTime ? `They arrive on day 1 at ${arrivalTime}.` : null,
+              departureTime ? `They depart on the last day at ${departureTime}.` : null,
+              travelers ? `Group size: ${travelers} people.` : null,
+              age ? `Traveler age: ${age}.` : null,
+              pace ? `Preferred pace: ${pace}.` : null,
+              notes ? `Additional notes: ${notes}` : null,
+              name ? `Address the itinerary to ${name}.` : null,
+            ]
+              .filter(Boolean)
+              .join(' '),
           },
         ],
       }),
