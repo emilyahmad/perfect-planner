@@ -37,10 +37,20 @@ function TravelForm() {
 
   return (
     <section id="travel-form">
-      <h1>Plan your perfect day</h1>
+      <h1>Let's plan your perfect day</h1>
       <p className="subtitle">Tell us a bit about your trip to get started.</p>
 
       <form onSubmit={handleSubmit}>
+        <label htmlFor="destination">What should we call you?</label>
+        <input
+          id="destination"
+          type="text"
+          placeholder="First name"
+          value={destination}
+          onChange={(e) => setDestination(e.target.value)}
+          required
+        />
+
         <label htmlFor="destination">Where are you traveling to?</label>
         <input
           id="destination"

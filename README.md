@@ -1,8 +1,7 @@
 # sunbeam
 
-perfect day itinerary planner
-
-description, images, deploy
+## Description
+an AI-powered itinerary planner add information
 
 ## Getting Started
 

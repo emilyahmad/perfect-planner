@@ -69,8 +69,8 @@
   margin-top: 8px;
   border-radius: 6px;
   border: 2px solid transparent;
-  color: var(--accent);
-  background: var(--accent-bg);
+  color: var(--text-h);
+  background: var(--button-bg);
   cursor: pointer;
   transition: border-color 0.3s;
 
@@ -90,7 +90,7 @@
 
 #travel-form .error {
   margin-top: 20px;
-  color: #d33;
+  color: #c2185b;
 }
 
 #travel-form .itinerary {
