@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
+import { addTrip, loadTrips } from '../lib/tripStorage'
 import './TravelForm.css'
 
 const today = new Date().toISOString().slice(0, 10)
@@ -97,6 +98,7 @@ function TravelForm() {
   const [fieldErrors, setFieldErrors] = useState({})
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
+  const [trips, setTrips] = useState(() => loadTrips())
   const navigate = useNavigate()
 
   const duration = tripLength(startDate, endDate)
@@ -153,9 +155,9 @@ function TravelForm() {
         throw new Error(data.error || 'Something went wrong')
       }
 
-      const result = { tripDetails, days: data.days }
-      sessionStorage.setItem('sunbeam-trip', JSON.stringify(result))
-      navigate('/itinerary', { state: result })
+      const trip = addTrip(tripDetails, data.days)
+      setTrips((prev) => [trip, ...prev])
+      navigate(`/itinerary/${trip.id}`, { state: { tripDetails, days: data.days } })
     } catch (err) {
       setError(err.message)
       setLoading(false)
@@ -287,7 +289,7 @@ function TravelForm() {
           id="age"
           type="number"
           min="0"
-          placeholder="30"
+          placeholder="18"
           value={age}
           onChange={onChangeField(setAge, 'age')}
           aria-invalid={Boolean(fieldErrors.age)}
@@ -322,6 +324,32 @@ function TravelForm() {
       </form>
 
       {error && <p className="error">{error}</p>}
+
+      {trips.length > 0 && (
+        <div className="trip-history">
+          <h2>Your trips</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Destination</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {trips.map((trip) => (
+                <tr key={trip.id}>
+                  <td>{trip.tripDetails.name}</td>
+                  <td>{trip.tripDetails.destination}</td>
+                  <td>
+                    <Link to={`/itinerary/${trip.id}`}>View itinerary →</Link>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
     </section>
   )
 }

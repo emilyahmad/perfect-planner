@@ -133,3 +133,47 @@
   margin-top: 20px;
   color: #c2185b;
 }
+
+#travel-form .trip-history {
+  width: 100%;
+  max-width: 480px;
+  margin-top: 40px;
+  text-align: left;
+}
+
+#travel-form .trip-history h2 {
+  text-align: left;
+  margin-bottom: 12px;
+}
+
+#travel-form table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#travel-form th,
+#travel-form td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+#travel-form th {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+#travel-form td {
+  color: var(--text-h);
+}
+
+#travel-form .trip-history a {
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

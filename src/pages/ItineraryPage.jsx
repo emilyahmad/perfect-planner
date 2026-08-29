@@ -1,4 +1,5 @@
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
+import { getTripById } from '../lib/tripStorage'
 import './ItineraryPage.css'
 
 function formatDate(dateStr) {
@@ -27,16 +28,9 @@ const PACE_LABELS = {
 
 function ItineraryPage() {
   const location = useLocation()
+  const { id } = useParams()
 
-  let result = location.state
-  if (!result) {
-    try {
-      const stored = sessionStorage.getItem('sunbeam-trip')
-      result = stored ? JSON.parse(stored) : null
-    } catch {
-      result = null
-    }
-  }
+  const result = location.state || (id ? getTripById(id) : null)
 
   if (!result) {
     return (

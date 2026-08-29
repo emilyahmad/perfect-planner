@@ -6,6 +6,7 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<TravelForm />} />
+      <Route path="/itinerary/:id" element={<ItineraryPage />} />
       <Route path="/itinerary" element={<ItineraryPage />} />
     </Routes>
   )
