@@ -38,6 +38,7 @@ const SIDE_DECOR = [
   { img: pinkCoralImg, className: 'decor-pink-coral' },
 ]
 
+
 // Dev/design convenience: lets you preview the itinerary page's layout
 // without filling out the form or spending an OpenAI call every time.
 const SAMPLE_PREVIEW = {

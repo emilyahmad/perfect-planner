@@ -6,10 +6,15 @@
   flex-grow: 1;
   padding: 32px 20px 48px;
   box-sizing: border-box;
-  background-image: url('../assets/images/sandBackground.png');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  /* Two layered backgrounds: the fish (first-listed = painted on top, but
+     still behind all the section's actual content/children) sit near the
+     bottom, over the sand texture underneath. Living on the section itself
+     rather than .trip-details lets it extend behind the return button too,
+     since both are just normal children of this section. */
+  background-image: url('../assets/images/fih.png'), url('../assets/images/sandBackground.png');
+  background-size: 160% auto, cover;
+  background-position: bottom -60px right, center;
+  background-repeat: no-repeat, no-repeat;
   overflow-x: hidden;
 }
 
@@ -84,14 +89,10 @@
 }
 
 #itinerary-page .trip-details {
-  width: 140%;
-  /* max-width: 480px; */
+  width: 100%;
+  max-width: 480px;
   text-align: left;
-  padding: 8px 0 100px;
-  background-image: url('../assets/images/fih.png');
-  background-size: 130% auto;
-  background-repeat: no-repeat;
-  background-position: bottom right;
+  padding: 8px 0 24px;
 }
 
 #itinerary-page .trip-details h2 {
