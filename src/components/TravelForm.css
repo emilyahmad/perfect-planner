@@ -41,28 +41,28 @@
 
 #travel-form .decor-turtle {
   top: 6%;
-  left: -12px;
+  left: -35px;
   width: 90px;
-  --rot: -10deg;
+  --rot: -12deg;
 }
 
 #travel-form .decor-sun {
-  top: 4%;
-  right: -14px;
+  top: 10%;
+  right: -30px;
   width: 95px;
   --rot: 8deg;
 }
 
 #travel-form .decor-crab {
-  top: 22%;
+  top: 25%;
   left: -10px;
   width: 80px;
-  --rot: 10deg;
+  --rot: 20deg;
 }
 
 #travel-form .decor-flower {
-  top: 20%;
-  right: -10px;
+  top: 19.5%;
+  right: -20px;
   width: 100px;
   --rot: -12deg;
 }
@@ -75,7 +75,7 @@
 }
 
 #travel-form .decor-stamp {
-  top: 38%;
+  top: 36%;
   right: -8px;
   width: 80px;
   --rot: 14deg;
@@ -92,32 +92,32 @@
   top: 56%;
   left: -10px;
   width: 70px;
-  --rot: 12deg;
+  --rot: -4deg;
 }
 
 #travel-form .decor-conch {
   top: 88%;
   left: -12px;
-  width: 90px;
+  width: 190px;
   --rot: -14deg;
 }
 
 #travel-form .decor-jellyfish {
   top: 54%;
-  right: -10px;
-  width: 85px;
-  --rot: -8deg;
+  right: -100px;
+  width: 200px;
+  --rot: 15deg;
 }
 
 #travel-form .decor-green-coral {
   top: 70%;
   right: -8px;
-  width: 75px;
-  --rot: 9deg;
+  width: 5px;
+  --rot: 12deg;
 }
 
 #travel-form .decor-pink-coral {
-  top: 86%;
+  top: 93%;
   right: -10px;
   width: 90px;
   --rot: 11deg;
@@ -130,8 +130,8 @@
 #travel-form .wave-wrap {
   padding: 0;
   margin-top: -35px;
-  margin-bottom: 15px;
-  width: 104%;
+  margin-bottom: -150px;
+  width: 112%;
   /* max-width: 750px; */
   height: 240px;
   object-fit: cover;

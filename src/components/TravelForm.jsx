@@ -11,7 +11,7 @@ import sunImg from '../assets/images/Sides/sun.png'
 import flowerImg from '../assets/images/Sides/flower.png'
 import stampImg from '../assets/images/Sides/stamp.png'
 import blueberriesImg from '../assets/images/Sides/blueberries.png'
-import conchImg from '../assets/images/Sides/conch.png'
+// import conchImg from '../assets/images/Sides/conch.png'
 import greenCoralImg from '../assets/images/Sides/greenCoral.png'
 import jellyfishImg from '../assets/images/Sides/jellyfish.png'
 import pinkCoralImg from '../assets/images/Sides/pinkCoral.png'
@@ -32,7 +32,7 @@ const SIDE_DECOR = [
   { img: stampImg, className: 'decor-stamp' },
   { img: mangoImg, className: 'decor-mango' },
   { img: blueberriesImg, className: 'decor-blueberries' },
-  { img: conchImg, className: 'decor-conch' },
+  // { img: conchImg, className: 'decor-conch' },
   { img: greenCoralImg, className: 'decor-green-coral' },
   { img: jellyfishImg, className: 'decor-jellyfish' },
   { img: pinkCoralImg, className: 'decor-pink-coral' },
