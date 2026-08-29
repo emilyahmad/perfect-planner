@@ -1,10 +1,78 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { addTrip, loadTrips } from '../lib/tripStorage'
+import planTripButtonImg from '../assets/images/planTripButton.png'
+import waveImg from '../assets/images/Wave.png'
+import turtleImg from '../assets/images/Sides/turtle.png'
+import crabImg from '../assets/images/Sides/crab.png'
+import leafImg from '../assets/images/Sides/leaf.png'
+import mangoImg from '../assets/images/Sides/mango.png'
+import sunImg from '../assets/images/Sides/sun.png'
+import flowerImg from '../assets/images/Sides/flower.png'
+import stampImg from '../assets/images/Sides/stamp.png'
 import './TravelForm.css'
 
 const today = new Date().toISOString().slice(0, 10)
 const MAX_NOTES_LENGTH = 500
+
+// Decorative icons scattered along the edges of the form. Positioned to
+// bleed slightly off-canvas so they stay visible even at iPhone widths,
+// where there's no real gutter beside the form itself.
+const SIDE_DECOR = [
+  { img: turtleImg, className: 'decor-turtle' },
+  { img: sunImg, className: 'decor-sun' },
+  { img: crabImg, className: 'decor-crab' },
+  { img: flowerImg, className: 'decor-flower' },
+  { img: leafImg, className: 'decor-leaf' },
+  { img: stampImg, className: 'decor-stamp' },
+  { img: mangoImg, className: 'decor-mango' },
+]
+
+// Dev/design convenience: lets you preview the itinerary page's layout
+// without filling out the form or spending an OpenAI call every time.
+const SAMPLE_PREVIEW = {
+  tripDetails: {
+    name: 'Sam',
+    origin: 'NYC',
+    destination: 'Lisbon, Portugal',
+    startDate: today,
+    endDate: today,
+    duration: 3,
+    arrivalTime: '15:00',
+    departureTime: '11:00',
+    travelers: '2',
+    age: '29',
+    pace: 'balanced',
+    notes: 'Loves seafood, would rather walk than take taxis.',
+  },
+  days: [
+    {
+      day: 'Day 1',
+      activities: [
+        'Check in and drop off bags near Alfama',
+        'Wander the Alfama district and catch sunset at Miradouro das Portas do Sol',
+        'Dinner of grilled sardines at a family-run tasca',
+      ],
+    },
+    {
+      day: 'Day 2',
+      activities: [
+        'Pastel de nata and coffee at Manteigaria',
+        'Tram 28 ride through the old town',
+        'Afternoon at Jerónimos Monastery and Belém Tower',
+        'Sunset drinks at a rooftop bar in Bairro Alto',
+      ],
+    },
+    {
+      day: 'Day 3',
+      activities: [
+        'Day trip to Sintra to see Pena Palace',
+        'Explore the Quinta da Regaleira gardens',
+        'Farewell dinner back in Lisbon',
+      ],
+    },
+  ],
+}
 
 function tripLength(startDate, endDate) {
   if (!startDate || !endDate) return ''
@@ -63,7 +131,7 @@ function validate({
 
   if (!age) {
     errors.age = 'Please enter a valid age.'
-  } else if (!Number.isInteger(Number(age)) || Number(age) < 0 || Number(age) > 120) {
+  } else if (!Number.isInteger(Number(age)) || Number(age) < 3 || Number(age) > 120) {
     errors.age = 'Enter a valid age.'
   }
 
@@ -166,8 +234,15 @@ function TravelForm() {
 
   return (
     <section id="travel-form">
-      <h1>Let's plan your perfect day</h1>
+      {SIDE_DECOR.map(({ img, className }) => (
+        <img key={className} src={img} alt="" aria-hidden="true" className={`side-decor ${className}`} />
+      ))}
+
+      <h1>Your Perfect Day</h1>
       <p className="subtitle">Enter your travel details to get started</p>
+      <div className="wave-wrap">
+        <img src={waveImg} alt="" />
+      </div>
 
       <form onSubmit={handleSubmit} noValidate>
         <label htmlFor="name">What should we call you?</label>
@@ -200,13 +275,14 @@ function TravelForm() {
         <input
           id="destination"
           type="text"
-          placeholder="e.g. Boston, MA"
+          placeholder="Separate multiple cities with a comma"
           value={destination}
           onChange={onChangeField(setDestination, 'destination')}
           aria-invalid={Boolean(fieldErrors.destination)}
           aria-describedby={fieldErrors.destination ? 'destination-error' : undefined}
           className={fieldErrors.destination ? 'has-error' : undefined}
         />
+
         <FieldError id="destination-error" message={fieldErrors.destination} />
 
         <label htmlFor="start-date">How long are you staying?</label>
@@ -243,7 +319,7 @@ function TravelForm() {
 
         <div className="time-fields">
           <div>
-            <label htmlFor="arrival-time">What time do you arrive?</label>
+            <label htmlFor="arrival-time">Arrival time</label>
             <input
               id="arrival-time"
               type="time"
@@ -256,7 +332,7 @@ function TravelForm() {
             <FieldError id="arrival-time-error" message={fieldErrors.arrivalTime} />
           </div>
           <div>
-            <label htmlFor="departure-time">What time do you leave?</label>
+            <label htmlFor="departure-time">Departure time</label>
             <input
               id="departure-time"
               type="time"
@@ -298,18 +374,18 @@ function TravelForm() {
         />
         <FieldError id="age-error" message={fieldErrors.age} />
 
-        <label htmlFor="pace">Choose a pace</label>
+        <label htmlFor="pace">Select a pace</label>
         <select id="pace" value={pace} onChange={(e) => setPace(e.target.value)}>
-          <option value="relaxed">Relaxed — plenty of downtime</option>
-          <option value="balanced">Balanced — a mix of activity and rest</option>
-          <option value="packed">Packed — see and do as much as possible</option>
+          <option value="relaxed">Relaxed</option>
+          <option value="balanced">Balanced</option>
+          <option value="packed">Packed</option>
         </select>
 
-        <label htmlFor="notes">Anything else?</label>
+        <label htmlFor="notes">Additional information</label>
         <textarea
           id="notes"
           rows="3"
-          placeholder="Dietary restrictions, must-see spots, budget, interests..."
+          placeholder="Budget range, dietary restrictions, interests"
           value={notes}
           onChange={onChangeField(setNotes, 'notes')}
           aria-invalid={Boolean(fieldErrors.notes)}
@@ -318,12 +394,25 @@ function TravelForm() {
         />
         <FieldError id="notes-error" message={fieldErrors.notes} />
 
-        <button type="submit" disabled={loading}>
-          {loading ? 'Planning your trip…' : 'Plan my trip'}
+        <button
+          type="submit"
+          className="plan-trip-button"
+          disabled={loading}
+          aria-label={loading ? 'Planning your trip…' : 'Plan my trip'}
+        >
+          <img src={planTripButtonImg} alt="Plan my trip" />
         </button>
       </form>
 
       {error && <p className="error">{error}</p>}
+
+      <Link
+        className="preview-link"
+        to="/itinerary/preview"
+        state={SAMPLE_PREVIEW}
+      >
+        Preview sample itinerary layout →
+      </Link>
 
       {trips.length > 0 && (
         <div className="trip-history">

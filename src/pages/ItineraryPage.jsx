@@ -1,5 +1,6 @@
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { getTripById } from '../lib/tripStorage'
+import returnTripButtonImg from '../assets/images/returnTripButton.png'
 import './ItineraryPage.css'
 
 function formatDate(dateStr) {
@@ -111,8 +112,8 @@ function ItineraryPage() {
         </dl>
       </div>
 
-      <Link className="back-link" to="/">
-        ← Plan another trip
+      <Link className="plan-trip-button" to="/">
+        <img src={returnTripButtonImg} alt="Plan another trip" />
       </Link>
     </section>
   )
