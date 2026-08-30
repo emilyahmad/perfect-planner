@@ -8,10 +8,8 @@ Functionality: Users are required to enter their name, current location, ideal d
 
 Design: Perfect Planner was created for Hack Club's Sunbeam Hackathon NYC, so it features a Sunbeam-related beach design. In addition, since Sunbeam is an all-girls event, Perfect Planner has an overall pink theme.
 
-## Demo
+## Demo - [Try it yourself](sunbeamperfectday.vercel.app)
 
 | ![People using](/src/assets/images/back.JPG)    | ![People using](/src/assets/images/computer.JPG)     | ![People using](/src/assets/images/phone.JPG)           |
 | ----------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------- |
 | ![People using](/src/assets/images/Planner.png) | ![People using](/src/assets/images/itineraryTop.png) | ![People using](/src/assets/images/itineraryBottom.png) |
-
-[Plan your perfect day](sunbeamperfectday.app)
